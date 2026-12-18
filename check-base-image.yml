@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   check-image:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: [ubuntu-latest]
     timeout-minutes: 30
 
     steps:
@@ -33,7 +33,7 @@ jobs:
       - name: Get current digest
         id: get_digest
         run: |
-          DIGEST=$(skopeo inspect docker://mcr.microsoft.com/dotnet/sdk:9.0 | jq -r '.Digest')
+          DIGEST=$(skopeo inspect docker://mcr.microsoft.com/devcontainers/base:dev-bookworm | jq -r '.Digest')
           echo "digest=$DIGEST" >> "$GITHUB_OUTPUT"
           echo "Current digest: $DIGEST"
 
@@ -83,12 +83,12 @@ jobs:
         run: |
           TITLE="Base Image Updated"
           BODY=$(cat <<'EOF'
-          The base image **mcr.microsoft.com/dotnet/sdk:9.0** changed.
+          The base image **mcr.microsoft.com/devcontainers/base:dev-bookworm** changed.
           New digest: `${{ steps.get_digest.outputs.digest }}`
           Previous digest: `${{ steps.compare.outputs.last_digest }}`
-          Please review https://mcr.microsoft.com/en-us/artifact/mar/dotnet/sdk/tag/9.0 
-          https://mcr.microsoft.com/en-us/artifact/mar/dotnet/sdk/about
-          https://github.com/dotnet/dotnet-docker/tree/main/src/sdk
+          Please review https://mcr.microsoft.com/en-us/artifact/mar/devcontainers/base/tag/dev-bookworm 
+          https://mcr.microsoft.com/en-us/artifact/mar/devcontainers/base/about
+          https://github.com/devcontainers/images
           for details.
           EOF
           )
